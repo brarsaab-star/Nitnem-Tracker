@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* The admin panel (src/admin) has its own stylesheet, loaded only at /admin. */
+@source not "./admin";
 
 @layer base {
   :root {

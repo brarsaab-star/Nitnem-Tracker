@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { HowItWorks } from './components/HowItWorks';
@@ -14,6 +14,13 @@ import { ModalType, StoreLinks, LegalTabType, CurrentView, WaitlistPlatform } fr
 import { Language, translations } from './translations';
 
 const GOOGLE_PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.nitnemtracker.app&hl=en_IN';
+
+// The admin panel (/admin) is its own chunk: the public site never downloads it or supabase-js.
+const AdminApp = lazy(() => import('./admin/AdminApp'));
+
+function isAdminPath(): boolean {
+  return typeof window !== 'undefined' && /^\/admin(\/|$)/i.test(window.location.pathname);
+}
 
 const DEFAULT_STORE_LINKS: StoreLinks = {
   appleAppStore: '#',
@@ -41,6 +48,17 @@ function detectInitialView(): { view: CurrentView; legalTab: LegalTabType } {
 }
 
 export default function App() {
+  if (isAdminPath()) {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#FAF8F5]" />}>
+        <AdminApp />
+      </Suspense>
+    );
+  }
+  return <PublicSite />;
+}
+
+function PublicSite() {
   const initialRouting = detectInitialView();
   const [currentView, setCurrentView] = useState<CurrentView>(initialRouting.view);
   const [legalTab, setLegalTab] = useState<LegalTabType>(initialRouting.legalTab);

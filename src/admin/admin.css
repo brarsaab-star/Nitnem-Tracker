@@ -1,0 +1,6 @@
+/* Tailwind utilities used only by the admin panel. Loaded with the admin chunk, so the public site's stylesheet
+   stays as it was (src/index.css skips this folder). Preflight and the theme come from src/index.css. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
