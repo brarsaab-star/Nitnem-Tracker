@@ -213,6 +213,27 @@ export const WaitlistModal: React.FC<WaitlistModalProps> = ({
               </div>
             </div>
 
+            {/* Direct Google Play Availability Notice */}
+            <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+              <div className="text-xs leading-snug">
+                <span className="font-bold block">
+                  {isPa ? 'Android ਐਪ ਹੁਣ ਲਾਈਵ ਹੈ!' : 'Android App is Live Now!'}
+                </span>
+                <span className="text-[11px] text-emerald-700">
+                  {isPa ? 'Google Play ਤੋਂ ਸਿੱਧਾ ਡਾਊਨਲੋਡ ਕਰੋ।' : 'Available for immediate download on Google Play.'}
+                </span>
+              </div>
+              <a
+                href="https://play.google.com/store/apps/details?id=com.nitnemtracker.app&hl=en_IN"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-2xs"
+              >
+                <span>{isPa ? 'ਡਾਊਨਲੋਡ' : 'Download'}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
             {/* Signup Form */}
             <form onSubmit={handleSubmit} className="space-y-3.5 pt-1">
               <div>

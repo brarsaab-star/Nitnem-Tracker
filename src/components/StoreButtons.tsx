@@ -11,6 +11,8 @@ interface StoreButtonsProps {
   theme?: StoreTheme;
 }
 
+const DEFAULT_GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.nitnemtracker.app&hl=en_IN';
+
 export const StoreButtons: React.FC<StoreButtonsProps> = ({
   links,
   onConfigureClick,
@@ -18,23 +20,30 @@ export const StoreButtons: React.FC<StoreButtonsProps> = ({
   className = '',
   theme = 'dark',
 }) => {
+  const isConfigured = (url: string) => Boolean(url && url !== '#' && url.trim() !== '');
+
+  const googlePlayUrl = isConfigured(links.googlePlayStore)
+    ? links.googlePlayStore
+    : DEFAULT_GOOGLE_PLAY_URL;
+
   const handleStoreClick = (e: React.MouseEvent<HTMLAnchorElement>, url: string, platformKey: 'ios' | 'android') => {
-    // Top-tier pre-launch waitlist experience: intercept store click to show launch waitlist
+    // Allow direct navigation when a real store URL is configured
+    if (isConfigured(url)) {
+      return;
+    }
+
+    // Pre-launch waitlist experience for unconfigured store links (e.g. iOS App Store)
     if (onOpenWaitlist) {
       e.preventDefault();
       onOpenWaitlist(platformKey);
       return;
     }
 
-    if (!url || url === '#' || url === '') {
-      e.preventDefault();
-      if (onConfigureClick) {
-        onConfigureClick();
-      }
+    e.preventDefault();
+    if (onConfigureClick) {
+      onConfigureClick();
     }
   };
-
-  const isConfigured = (url: string) => url && url !== '#' && url !== '';
 
   const isLight = theme === 'light' || theme === 'outline-light';
 
@@ -61,10 +70,10 @@ export const StoreButtons: React.FC<StoreButtonsProps> = ({
       <a
         href={links.appleAppStore || '#'}
         target={isConfigured(links.appleAppStore) ? '_blank' : '_self'}
-        rel="noopener noreferrer"
+        rel={isConfigured(links.appleAppStore) ? 'noopener noreferrer' : undefined}
         onClick={(e) => handleStoreClick(e, links.appleAppStore, 'ios')}
         className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl transition-all duration-200 ${getContainerStyles()} group cursor-pointer`}
-        title="Download on Apple App Store (Launching Soon)"
+        title={isConfigured(links.appleAppStore) ? 'Download on Apple App Store' : 'Download on Apple App Store (Launching Soon)'}
       >
         <svg
           viewBox="0 0 24 24"
@@ -85,12 +94,12 @@ export const StoreButtons: React.FC<StoreButtonsProps> = ({
 
       {/* Google Play Store Button */}
       <a
-        href={links.googlePlayStore || '#'}
-        target={isConfigured(links.googlePlayStore) && !onOpenWaitlist ? '_blank' : '_self'}
+        href={googlePlayUrl}
+        target="_blank"
         rel="noopener noreferrer"
-        onClick={(e) => handleStoreClick(e, links.googlePlayStore, 'android')}
+        onClick={(e) => handleStoreClick(e, googlePlayUrl, 'android')}
         className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl transition-all duration-200 ${getContainerStyles()} group cursor-pointer`}
-        title="Get it on Google Play (Launching Soon)"
+        title="Get it on Google Play"
       >
         <svg
           viewBox="0 0 24 24"

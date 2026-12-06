@@ -26,7 +26,7 @@ export const StoreConfigModal: React.FC<StoreConfigModalProps> = ({
     e.preventDefault();
     onSave({
       appleAppStore: appleUrl.trim() || '#',
-      googlePlayStore: googleUrl.trim() || '#',
+      googlePlayStore: googleUrl.trim() || 'https://play.google.com/store/apps/details?id=com.nitnemtracker.app&hl=en_IN',
     });
 
     if (logoUrl.trim()) {
@@ -96,13 +96,13 @@ export const StoreConfigModal: React.FC<StoreConfigModalProps> = ({
             </label>
             <input
               type="url"
-              placeholder="https://play.google.com/store/apps/details?id=com.nitnemtracker.app"
+              placeholder="https://play.google.com/store/apps/details?id=com.nitnemtracker.app&hl=en_IN"
               value={googleUrl}
               onChange={(e) => setGoogleUrl(e.target.value)}
               className="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F28C28] focus:bg-white text-stone-900"
             />
             <span className="text-[11px] text-stone-400 block mt-1">
-              Leave empty if the Android release is still in closed testing.
+              Defaults to the live Google Play Store listing if left unchanged.
             </span>
           </div>
 

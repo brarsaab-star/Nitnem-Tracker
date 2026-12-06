@@ -13,9 +13,11 @@ import { WaitlistModal } from './components/WaitlistModal';
 import { ModalType, StoreLinks, LegalTabType, CurrentView, WaitlistPlatform } from './types';
 import { Language, translations } from './translations';
 
+const GOOGLE_PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.nitnemtracker.app&hl=en_IN';
+
 const DEFAULT_STORE_LINKS: StoreLinks = {
   appleAppStore: '#',
-  googlePlayStore: '#',
+  googlePlayStore: GOOGLE_PLAY_STORE_URL,
 };
 
 function detectInitialView(): { view: CurrentView; legalTab: LegalTabType } {
@@ -74,7 +76,14 @@ export default function App() {
     try {
       const saved = localStorage.getItem('nitnem_store_links');
       if (saved) {
-        return JSON.parse(saved);
+        const parsed = JSON.parse(saved);
+        return {
+          appleAppStore: parsed.appleAppStore || '#',
+          googlePlayStore:
+            parsed.googlePlayStore && parsed.googlePlayStore !== '#'
+              ? parsed.googlePlayStore
+              : GOOGLE_PLAY_STORE_URL,
+        };
       }
     } catch {
       // ignore
