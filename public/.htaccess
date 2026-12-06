@@ -2,6 +2,7 @@
 # The site is a single-page React app, so every page address (/, /admin, /privacy, ...) is answered with
 # index.html; real files (assets, images, robots.txt) are served as they are.
 Options -MultiViews
+DirectoryIndex index.html
 RewriteEngine On
 RewriteBase /
 RewriteCond %{REQUEST_FILENAME} -f [OR]
@@ -15,3 +16,9 @@ RewriteRule ^ index.html [L]
     Header set Cache-Control "no-cache"
   </Files>
 </IfModule>
+
+# Not for visitors: this file, and the GitHub upload's record of which files it sent
+# (.github/workflows/deploy-hostinger.yml).
+<FilesMatch "^\.(htaccess|ftp-deploy-sync-state\.json)$">
+  Require all denied
+</FilesMatch>
