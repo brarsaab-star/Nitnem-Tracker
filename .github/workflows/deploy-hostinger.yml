@@ -11,8 +11,10 @@
 #   VITE_SUPABASE_ANON_KEY  for /admin: the anon (public) key from the same page
 #
 # Optional repository variables (same page, Variables tab):
-#   FTP_SERVER_DIR  the public_html folder as that FTP account sees it, ending in /. Default "public_html/".
-#                   Use "./" if the FTP account opens straight into public_html.
+#   FTP_SERVER_DIR  the website folder (public_html) as the FTP account sees it, ending in /. Default "./":
+#                   this site's Hostinger FTP account opens straight into public_html. Set it (e.g.
+#                   "public_html/" or "domains/nitnemtracker.com/public_html/") only for an FTP account that
+#                   opens one level higher. The folder must exist: the upload never creates it.
 #   FTP_PROTOCOL    "ftps" (default: FTP over TLS, encrypted) or "ftp" (plain) if the server refuses TLS.
 name: Deploy to Hostinger
 
@@ -89,7 +91,7 @@ jobs:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR || './' }}
           FTP_PROTOCOL: ${{ vars.FTP_PROTOCOL || 'ftps' }}
         run: |
           if [ "$FTP_PROTOCOL" = "ftp" ]; then
